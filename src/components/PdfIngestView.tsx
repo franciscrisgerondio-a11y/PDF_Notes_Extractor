@@ -83,6 +83,17 @@ export const PdfIngestView: React.FC<PdfIngestViewProps> = ({
     });
   };
 
+  const parseApiJson = async (resp: Response): Promise<Record<string, unknown>> => {
+    const text = await resp.text();
+    try {
+      return JSON.parse(text) as Record<string, unknown>;
+    } catch {
+      throw new Error(
+        "PDF AI extraction requires the Node backend server (not available on static GitHub Pages hosting). All Study, Universal List, Enumerations, and Quiz tabs still work offline."
+      );
+    }
+  };
+
   const uploadLargePdfInChunks = async (
     file: File,
     scope: string
@@ -103,8 +114,8 @@ export const PdfIngestView: React.FC<PdfIngestViewProps> = ({
         }
       );
       if (!chunkResp.ok) {
-        const errData = await chunkResp.json().catch(() => ({}));
-        throw new Error(errData.error || "Failed to upload PDF chunk.");
+        const errData = await parseApiJson(chunkResp);
+        throw new Error(String(errData.error || "Failed to upload PDF chunk."));
       }
     }
 
@@ -119,9 +130,9 @@ export const PdfIngestView: React.FC<PdfIngestViewProps> = ({
       }),
     });
 
-    const data = await finalizeResp.json();
+    const data = await parseApiJson(finalizeResp);
     if (!finalizeResp.ok) {
-      throw new Error(data.error || "Failed to analyze uploaded PDF.");
+      throw new Error(String(data.error || "Failed to analyze uploaded PDF."));
     }
     return data;
   };
@@ -177,9 +188,9 @@ export const PdfIngestView: React.FC<PdfIngestViewProps> = ({
               moduleRange: scope,
             }),
           });
-          const json = await response.json();
+          const json = await parseApiJson(response);
           if (!response.ok) {
-            throw new Error(json.error || "Extraction failed.");
+            throw new Error(String(json.error || "Extraction failed."));
           }
           data = json;
         } else if (selectedFile.size <= 14 * 1024 * 1024) {
@@ -195,9 +206,9 @@ export const PdfIngestView: React.FC<PdfIngestViewProps> = ({
               moduleRange: scope,
             }),
           });
-          const json = await response.json();
+          const json = await parseApiJson(response);
           if (!response.ok) {
-            throw new Error(json.error || "Extraction failed.");
+            throw new Error(String(json.error || "Extraction failed."));
           }
           data = json;
         } else {
@@ -215,9 +226,9 @@ export const PdfIngestView: React.FC<PdfIngestViewProps> = ({
             moduleRange: scope,
           }),
         });
-        const json = await response.json();
+        const json = await parseApiJson(response);
         if (!response.ok) {
-          throw new Error(json.error || "Extraction failed.");
+          throw new Error(String(json.error || "Extraction failed."));
         }
         data = json;
       }
