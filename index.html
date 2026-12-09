@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lexicon Recall — Module 3–5 Identifier & Enumeration Quiz Studio</title>
+    <meta
+      name="description"
+      content="PDF identifier and enumeration quiz studio that extracts human names, events, defined terms, and list items from Modules 3 to 5 into a universal directory and interactive memorization drills."
+    />
+    <meta property="og:title" content="Lexicon Recall — Module 3–5 Identifier & Enumeration Quiz Studio" />
+    <meta
+      property="og:description"
+      content="PDF identifier and enumeration quiz studio that extracts human names, events, defined terms, and list items from Modules 3 to 5 into a universal directory and interactive memorization drills."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("lexicon-recall-theme");
+          var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+          if (saved === "dark" || (!saved && prefersDark)) {
+            document.documentElement.classList.add("dark");
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-[#F8FAFC] text-[#0F172A] dark:bg-slate-950 dark:text-slate-100 antialiased selection:bg-[#DBEAFE] selection:text-[#1E3A8A] dark:selection:bg-blue-900 dark:selection:text-blue-100">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

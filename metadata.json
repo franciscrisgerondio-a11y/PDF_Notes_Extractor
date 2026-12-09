@@ -1,0 +1,8 @@
+{
+  "name": "Remix Lexicon Recall",
+  "description": "PDF identifier and enumeration quiz studio that extracts human names, events, defined terms, and list items from Modules 3 to 5 into a universal directory and interactive memorization drills.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
